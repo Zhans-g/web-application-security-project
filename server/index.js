@@ -2,7 +2,7 @@ import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import { register, login } from './controllers/authController.js';
+import { register, login, getUserProfile } from './controllers/authController.js';
 
 dotenv.config();
 const app = express();
@@ -22,6 +22,8 @@ mongoose.connect(process.env.MONGODB_URI)
 
 app.post('/auth/register', register);
 app.post('/auth/login', login);
+
+app.get('/api/user/:id', getUserProfile);
 
 app.use((err, req, res, next) => {
     console.error("SERVER ERROR:", err.message);

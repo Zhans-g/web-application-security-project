@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom'; 
 
 function Register() {
     const [formData, setFormData] = useState({ name: '', email: '', password: '' });
+    const navigate = useNavigate(); 
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -13,7 +15,13 @@ function Register() {
             
             alert(res.data.message);
             
-            window.location.href = '/profile'; 
+            if (res.data.user && res.data.user._id) {
+                const userId = res.data.user._id;
+                navigate(`/profile/${userId}`); 
+            } else {
+                navigate('/login');
+            }
+            
         } catch (err) {
             alert("Error during registration: " + (err.response?.data?.error || "Server error"));
         }
@@ -30,7 +38,7 @@ function Register() {
                         <input 
                             type="text" 
                             placeholder="John Doe" 
-                            className="border-2 border-gray-300 p-3 w-full rounded-xl text-black focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all" 
+                            className="border-2 border-gray-300 p-3 w-full rounded-xl text-black focus:border-[#002c5f] focus:ring-2 focus:ring-blue-100 outline-none transition-all" 
                             onChange={(e) => setFormData({...formData, name: e.target.value})} 
                             required
                         />
@@ -41,7 +49,7 @@ function Register() {
                         <input 
                             type="email" 
                             placeholder="email@example.com" 
-                            className="border-2 border-gray-300 p-3 w-full rounded-xl text-black focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all" 
+                            className="border-2 border-gray-300 p-3 w-full rounded-xl text-black focus:border-[#002c5f] focus:ring-2 focus:ring-blue-100 outline-none transition-all" 
                             onChange={(e) => setFormData({...formData, email: e.target.value})} 
                             required
                         />
@@ -52,19 +60,19 @@ function Register() {
                         <input 
                             type="password" 
                             placeholder="••••••••" 
-                            className="border-2 border-gray-300 p-3 w-full rounded-xl text-black focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all" 
+                            className="border-2 border-gray-300 p-3 w-full rounded-xl text-black focus:border-[#002c5f] focus:ring-2 focus:ring-blue-100 outline-none transition-all" 
                             onChange={(e) => setFormData({...formData, password: e.target.value})} 
                             required
                         />
                     </div>
 
-                    <button className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 w-full rounded-xl transition duration-200 transform active:scale-95 shadow-lg mt-4">
+                    <button className="bg-[#002c5f] hover:bg-[#001d3d] text-white font-bold py-3 px-4 w-full rounded-xl transition duration-200 transform active:scale-95 shadow-lg mt-4">
                         Register
                     </button>
                 </div>
 
                 <p className="mt-6 text-center text-sm text-gray-600">
-                    Already have an account? <a href="/login" className="text-blue-600 hover:underline font-bold">Log In</a>
+                    Already have an account? <a href="/login" className="text-[#002c5f] hover:underline font-bold">Log In</a>
                 </p>
             </form>
         </div>

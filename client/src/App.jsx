@@ -25,7 +25,7 @@ function App() {
                     <Route path="/news" element={<NewsPage />} />
                     <Route path="/login" element={<Login />} />
                     <Route path="/register" element={<Register />} />
-                    <Route path="/profile" element={<ProfilePage />} />
+                    <Route path="/profile/:id" element={<ProfilePage />} />
                 </Routes>
             </main>
             <Footer />
